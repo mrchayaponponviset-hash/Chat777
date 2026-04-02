@@ -1,0 +1,14 @@
+# Environments
+backend/venv/
+backend/env/
+.venv/
+env/
+
+# Environment variables
+backend/.env
+.env
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class

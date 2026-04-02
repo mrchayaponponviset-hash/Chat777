@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatGPT Clone</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Firebase via CDN -->
+    <script src="https://www.gstatic.com/firebasejs/10.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.10.0/firebase-auth-compat.js"></script>
+    
+    <!-- Marked.js for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- DOMPurify for sanitizing marked output -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+    
+    <!-- KaTeX for Math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark">
+    <!-- Login Overlay -->
+    <div id="login-overlay" class="login-overlay">
+        <div class="login-modal">
+            <h2>Welcome to ChatGPT</h2>
+            <p>Log in with your Google account to continue</p>
+            <button id="google-login-btn" class="google-btn">
+                <i class="fa-brands fa-google"></i>
+                Continue with Google
+            </button>
+        </div>
+    </div>
+
+    <div class="app-container hidden" id="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <button class="new-chat-btn" id="new-chat-btn">
+                <div class="btn-left">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" alt="App Logo" width="16" style="filter: invert(1);">
+                    <span>New chat</span>
+                </div>
+                <i class="fa-solid fa-pen-to-square"></i>
+            </button>
+            <div class="chat-history-container">
+                <div class="history-label">Recents</div>
+                <div class="chat-history" id="chat-history">
+                    <!-- Chat items -->
+                </div>
+            </div>
+            <div class="user-profile">
+                <div class="user-info">
+                   <img id="user-avatar" src="" alt="Avatar" class="avatar hidden">
+                   <span id="user-name">User Name</span>
+                </div>
+                <button id="logout-btn"><i class="fa-solid fa-sign-out-alt"></i></button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header for Model Selection -->
+            <header class="top-bar">
+                <div class="model-select-wrapper">
+                    <span class="model-title">ChatGPT</span>
+                    <select id="model-selector" class="model-select">
+                        <option value="1">OpenAI: gpt-oss-120b (free)</option>
+                        <option value="2">Step 3.5 Flash (free)</option>
+                        <option value="3">Qwen3.6 Plus Preview (free)</option>
+                    </select>
+                </div>
+                <div id="api-key-container" class="api-key-container hidden">
+                    <input type="password" id="user-api-key" placeholder="Enter custom OpenRouter API Key" class="api-key-input">
+                </div>
+            </header>
+
+            <!-- Chat Area -->
+            <div class="chat-container">
+                <!-- Welcome screen when no chat is started -->
+                <div class="welcome-screen" id="welcome-screen">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" alt="ChatGPT Logo" class="welcome-logo">
+                    <h2>How can I help you today?</h2>
+                </div>
+                
+                <div class="chat-scrollarea" id="chat-messages">
+                    <!-- Messages go here -->
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-container">
+                    <div class="input-box-wrapper">
+                        <textarea id="chat-input" placeholder="Message ChatGPT..." rows="1"></textarea>
+                        <button id="send-btn" class="send-btn" disabled>
+                            <span class="send-icon-wrapper">
+                                <i id="send-icon" class="fa-solid fa-arrow-up"></i>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="footer-text">
+                        ChatGPT can make mistakes. Consider verifying important information.
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
